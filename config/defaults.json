@@ -1,0 +1,53 @@
+{
+    "subscriptions": [
+        {
+            "name": "Spotify Student",
+            "costHKD": 38,
+            "billingCycle": "monthly",
+            "billingDayOfMonth": 15,
+            "paymentMethod": "Hang Seng MMPOWER",
+            "category": "Entertainment",
+            "status": "active",
+            "notes": "Student verification valid until August"
+        },
+        {
+            "name": "iCloud Storage (200GB)",
+            "costHKD": 23,
+            "billingCycle": "monthly",
+            "billingDayOfMonth": 8,
+            "paymentMethod": "PrimeCredit WeWa Visa",
+            "category": "Entertainment",
+            "status": "active"
+        },
+        {
+            "name": "Adobe Creative Cloud",
+            "costHKD": 148,
+            "billingCycle": "monthly",
+            "billingDayOfMonth": 22,
+            "paymentMethod": "Mox Credit",
+            "category": "Entertainment",
+            "status": "active",
+            "notes": "Promo rate ends in 3 months"
+        }
+    ],
+    "cardDueDates": [
+        {
+            "cardName": "Hang Seng MMPOWER",
+            "statementDayOfMonth": 5,
+            "dueDayOfMonth": 25,
+            "autoPayEnabled": false
+        },
+        {
+            "cardName": "PrimeCredit WeWa Visa",
+            "statementDayOfMonth": 10,
+            "dueDayOfMonth": 28,
+            "autoPayEnabled": true
+        },
+        {
+            "cardName": "Mox Credit",
+            "statementDayOfMonth": 1,
+            "dueDayOfMonth": 20,
+            "autoPayEnabled": true
+        }
+    ]
+}

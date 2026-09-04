@@ -1,0 +1,154 @@
+[
+    {
+        "cardName": "Hang Seng MMPOWER",
+        "isActive": true,
+        "minMonthlySpend": 5000,
+        "monthlyRebateCap": 500,
+        "selectedPromoCategory": "Online Shopping",
+        "promoRateMultiplier": 0.05,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.05,
+                "note": "with extra 4.6% on Online Shopping"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Tuition": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            }
+        }
+    },
+    {
+        "cardName": "EarnMORE / WeWa UnionPay",
+        "isActive": true,
+        "minMonthlySpend": 1500,
+        "monthlyRebateCap": 200,
+        "selectedPromoCategory": "Online Shopping",
+        "promoRateMultiplier": 0.04,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.04,
+                "note": "with extra 3.6% on Online Shopping"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Tuition": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            }
+        }
+    },
+    {
+        "cardName": "AEON WakuWaku",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 300,
+        "selectedPromoCategory": "Online Shopping",
+        "promoRateMultiplier": 0.06,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.06,
+                "note": "Guaranteed 6.0% Online Shopping Rebate"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            },
+            "Tuition": {
+                "rate": 0.004,
+                "note": "General Base Rate (0.4%)"
+            }
+        }
+    },
+    {
+        "cardName": "Standard Chartered Simply Cash",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 9999,
+        "selectedPromoCategory": "None",
+        "promoRateMultiplier": 0.015,
+        "categories": {
+            "Dining": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            },
+            "Transport": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            },
+            "Online Shopping": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            },
+            "Entertainment": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            },
+            "Supermarket": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            },
+            "Shopping": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            },
+            "Tuition": {
+                "rate": 0.015,
+                "note": "Guaranteed 1.5% Unlimited Cash Back"
+            }
+        }
+    }
+]
