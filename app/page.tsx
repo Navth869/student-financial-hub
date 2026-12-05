@@ -167,8 +167,8 @@ export default function Home() {
     } = {};
     userCards.forEach((c) => {
       if (c.id) {
-        let topCat = c.selectedPromoCategory || 'Online Shopping';
-        let topRate = c.promoRateMultiplier
+        const topCat = c.selectedPromoCategory || 'Online Shopping';
+        const topRate = c.promoRateMultiplier
           ? c.promoRateMultiplier * 100
           : (c.categories[topCat]?.rate ?? 0.04) * 100;
 
