@@ -125,7 +125,7 @@ export default function Home() {
   const [expenseTag, setExpenseTag] = useState<'must' | 'flex'>(defaultExpenseTag('Dining'));
   const [amount, setAmount] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<string>('Hang Seng MMPOWER');
-  const [targetMethod, setTargetMethod] = useState<string>('Octopus');
+  const targetMethod = 'Octopus'; // transfer destination; the form has no picker for it yet
   const [notes, setNotes] = useState<string>('');
 
   const spendVal = parseFloat(estimatedSpend) || 0;
@@ -167,8 +167,8 @@ export default function Home() {
     } = {};
     userCards.forEach((c) => {
       if (c.id) {
-        let topCat = c.selectedPromoCategory || 'Online Shopping';
-        let topRate = c.promoRateMultiplier
+        const topCat = c.selectedPromoCategory || 'Online Shopping';
+        const topRate = c.promoRateMultiplier
           ? c.promoRateMultiplier * 100
           : (c.categories[topCat]?.rate ?? 0.04) * 100;
 

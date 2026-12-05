@@ -35,15 +35,14 @@ export function calculateShieldAlerts(
                 })
                 .reduce((sum, tx) => sum + tx.amount, 0);
 
-            // Sum active recurring subscriptions charged in this cycle
+            // Sum subscription charges that fall inside this statement period and are already billed
             const subTotal = subscriptions
                 .filter((sub) => sub.paymentMethod === card.cardName)
-                .filter((sub) => {
-                    const billingDay = sub.billingDayOfMonth;
-                    const currentDay = now.getDate();
-                    return billingDay <= currentDay; // Billed on/before today in current cycle
-                })
-                .reduce((sum, sub) => sum + sub.costHKD, 0);
+                .reduce(
+                    (sum, sub) =>
+                        sum + sub.costHKD * countChargesInPeriod(sub.billingDayOfMonth, period.startDate, period.endDate, now),
+                    0
+                );
 
             const currentCycleBalance = txTotal + subTotal;
 
@@ -66,6 +65,20 @@ export function calculateShieldAlerts(
                 currentCycleBalance,
             };
         });
+}
+
+/**
+ * Number of monthly charges on `billingDay` (clamped to month length) in (start, end], up to `now`.
+ * The start is exclusive because consecutive statement periods share their boundary day.
+ */
+function countChargesInPeriod(billingDay: number, start: Date, end: Date, now: Date): number {
+    const last = end < now ? end : now;
+    let count = 0;
+    for (let y = start.getFullYear(), m = start.getMonth(); new Date(y, m, 1) <= last; m++) {
+        const charge = new Date(y, m, Math.min(billingDay, new Date(y, m + 1, 0).getDate()));
+        if (charge > start && charge <= last) count++;
+    }
+    return count;
 }
 
 export function summarizeSubscriptions(subscriptions: Subscription[]) {
