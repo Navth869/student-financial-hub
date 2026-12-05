@@ -125,7 +125,7 @@ export default function Home() {
   const [expenseTag, setExpenseTag] = useState<'must' | 'flex'>(defaultExpenseTag('Dining'));
   const [amount, setAmount] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<string>('Hang Seng MMPOWER');
-  const [targetMethod, setTargetMethod] = useState<string>('Octopus');
+  const targetMethod = 'Octopus'; // transfer destination; the form has no picker for it yet
   const [notes, setNotes] = useState<string>('');
 
   const spendVal = parseFloat(estimatedSpend) || 0;
