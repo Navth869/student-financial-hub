@@ -3,6 +3,7 @@ import Dexie, { Table } from 'dexie';
 export interface Transaction {
     id?: number;
     type: 'expense' | 'revenue' | 'transfer';
+    expenseTag?: 'must' | 'flex'; // Expenses only; untagged records fall back to category defaults
     category: string;
     amount: number;
     paymentMethod: string;
@@ -27,6 +28,7 @@ export interface CreditCardPerk {
     promoRateMultiplier?: number;
     dueDayOfMonth?: number; // Payment Due Day (1-31)
     statementClosingDay?: number; // Est. Closing Day (1-31)
+    creditLimit?: number; // HKD, used for utilization rate
     categories: {
         [category: string]: CategoryRebate;
     };
@@ -46,11 +48,20 @@ export interface CardBillDueDate {
     dueDayOfMonth: number;
 }
 
+export type MonthProfile = 'hall_move_in' | 'exam_grind' | 'o_camp' | 'summer_internship';
+
+export interface UserProfile {
+    id?: number;
+    activeMonthProfile?: MonthProfile; // undefined = normal month (1.0x)
+    incomeBaseline?: number; // HKD per month, used by summer_internship
+}
+
 export class FinancialHubDatabase extends Dexie {
     transactions!: Table<Transaction>;
     creditCards!: Table<CreditCardPerk>;
     subscriptions!: Table<Subscription>;
     cardBillDueDates!: Table<CardBillDueDate>;
+    userProfile!: Table<UserProfile>;
 
     constructor() {
         super('FinancialHubDB');
@@ -59,6 +70,9 @@ export class FinancialHubDatabase extends Dexie {
             creditCards: '++id, &cardName, isActive',
             subscriptions: '++id, name',
             cardBillDueDates: '++id, &cardName',
+        });
+        this.version(4).stores({
+            userProfile: '++id',
         });
     }
 }

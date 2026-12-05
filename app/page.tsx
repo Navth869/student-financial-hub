@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   db,
@@ -14,6 +14,9 @@ import {
 } from '@/lib/db';
 import { getBestCardForCategory } from '@/lib/cardMaximizer';
 import { calculateShieldAlerts, summarizeSubscriptions } from '@/lib/shieldEngine';
+import { evaluateAlerts, sendBrowserNotifications } from '@/lib/notificationEngine';
+import { defaultExpenseTag } from '@/lib/predictor';
+import Dashboard from '@/components/Dashboard';
 import defaultPerks from '@/config/card_perks.json';
 import defaultData from '@/config/defaults.json';
 import {
@@ -29,6 +32,8 @@ import {
   CheckCircle2,
   Trash2,
   Edit2,
+  Bell,
+  LayoutDashboard,
 } from 'lucide-react';
 
 const EXPENSE_CATEGORIES = [
@@ -60,7 +65,7 @@ export default function Home() {
   const userCards = useLiveQuery(() => db.creditCards.toArray()) || [];
   const subscriptions = useLiveQuery(() => db.subscriptions.toArray()) || [];
 
-  const [activeTab, setActiveTab] = useState<'maximizer' | 'shield' | 'subs'>('maximizer');
+  const [activeTab, setActiveTab] = useState<'maximizer' | 'shield' | 'subs' | 'dashboard'>('maximizer');
 
   // Seed default data
   useEffect(() => {
@@ -103,7 +108,7 @@ export default function Home() {
 
   // Settings State
   const [cardPromoSelections, setCardPromoSelections] = useState<{
-    [cardId: number]: { category: string; ratePct: number; dueDay: number };
+    [cardId: number]: { category: string; ratePct: number; dueDay: number; creditLimit?: number };
   }>({});
 
   // Subscription Modal & Form State
@@ -117,6 +122,7 @@ export default function Home() {
   // Transaction Form State
   const [type, setType] = useState<'expense' | 'revenue' | 'transfer'>('expense');
   const [category, setCategory] = useState<string>('Dining');
+  const [expenseTag, setExpenseTag] = useState<'must' | 'flex'>(defaultExpenseTag('Dining'));
   const [amount, setAmount] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<string>('Hang Seng MMPOWER');
   const [targetMethod, setTargetMethod] = useState<string>('Octopus');
@@ -133,9 +139,31 @@ export default function Home() {
   const shieldAlerts = calculateShieldAlerts(userCards, transactions, subscriptions);
   const subSummary = summarizeSubscriptions(subscriptions);
 
+  // Task 4.3: payment alerts (3 days before subscriptions; 10/7/3 days before card due dates)
+  const paymentAlerts = evaluateAlerts(userCards, subscriptions);
+  const alertKeys = paymentAlerts.map((a) => a.key).join('|');
+  // Read permission from the browser; the server-rendered HTML assumes 'default'
+  const [, setPermissionRequests] = useState(0);
+  const notifPermission = useSyncExternalStore(
+    () => () => {},
+    (): NotificationPermission | 'unsupported' =>
+      'Notification' in window ? Notification.permission : 'unsupported',
+    () => 'default' as const
+  );
+
+  useEffect(() => {
+    if (notifPermission === 'granted') sendBrowserNotifications(paymentAlerts);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only when the set of alerts changes
+  }, [alertKeys, notifPermission]);
+
+  const handleEnableAlerts = async () => {
+    await Notification.requestPermission();
+    setPermissionRequests((n) => n + 1); // re-render to pick up the new permission
+  };
+
   const handleOpenSettings = () => {
     const initial: {
-      [id: number]: { category: string; ratePct: number; dueDay: number };
+      [id: number]: { category: string; ratePct: number; dueDay: number; creditLimit?: number };
     } = {};
     userCards.forEach((c) => {
       if (c.id) {
@@ -148,6 +176,7 @@ export default function Home() {
           category: topCat,
           ratePct: topRate,
           dueDay: c.dueDayOfMonth || 20,
+          creditLimit: c.creditLimit,
         };
       }
     });
@@ -185,6 +214,7 @@ export default function Home() {
       selectedPromoCategory: chosenCat,
       promoRateMultiplier: bonusRate,
       dueDayOfMonth: selection.dueDay,
+      creditLimit: selection.creditLimit,
       categories: updatedCategories,
     });
   };
@@ -236,6 +266,7 @@ export default function Home() {
 
     await addTransaction({
       type,
+      expenseTag: type === 'expense' ? expenseTag : undefined,
       category,
       amount: parseFloat(amount),
       paymentMethod,
@@ -269,10 +300,10 @@ export default function Home() {
       </header>
 
       {/* Tabs */}
-      <div className="grid grid-cols-3 gap-1 bg-slate-900 border border-slate-800 p-1 rounded-2xl mb-5">
+      <div className="grid grid-cols-4 gap-1 bg-slate-900 border border-slate-800 p-1 rounded-2xl mb-5">
         <button
           onClick={() => setActiveTab('maximizer')}
-          className={`py-2 text-xs font-semibold rounded-xl flex items-center justify-center gap-1 transition ${activeTab === 'maximizer'
+          className={`py-1.5 text-[11px] font-semibold rounded-xl flex flex-col items-center justify-center gap-0.5 whitespace-nowrap transition ${activeTab === 'maximizer'
               ? 'bg-indigo-600 text-white shadow-md'
               : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -282,7 +313,7 @@ export default function Home() {
         </button>
         <button
           onClick={() => setActiveTab('shield')}
-          className={`py-2 text-xs font-semibold rounded-xl flex items-center justify-center gap-1 transition ${activeTab === 'shield'
+          className={`py-1.5 text-[11px] font-semibold rounded-xl flex flex-col items-center justify-center gap-0.5 whitespace-nowrap transition ${activeTab === 'shield'
               ? 'bg-rose-600 text-white shadow-md'
               : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -292,13 +323,23 @@ export default function Home() {
         </button>
         <button
           onClick={() => setActiveTab('subs')}
-          className={`py-2 text-xs font-semibold rounded-xl flex items-center justify-center gap-1 transition ${activeTab === 'subs'
+          className={`py-1.5 text-[11px] font-semibold rounded-xl flex flex-col items-center justify-center gap-0.5 whitespace-nowrap transition ${activeTab === 'subs'
               ? 'bg-purple-600 text-white shadow-md'
               : 'text-slate-400 hover:text-slate-200'
             }`}
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Subscriptions</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('dashboard')}
+          className={`py-1.5 text-[11px] font-semibold rounded-xl flex flex-col items-center justify-center gap-0.5 whitespace-nowrap transition ${activeTab === 'dashboard'
+              ? 'bg-emerald-600 text-white shadow-md'
+              : 'text-slate-400 hover:text-slate-200'
+            }`}
+        >
+          <LayoutDashboard className="w-3.5 h-3.5" />
+          <span>Dashboard</span>
         </button>
       </div>
 
@@ -376,6 +417,7 @@ export default function Home() {
                   onClick={() => {
                     setType('expense');
                     setCategory(EXPENSE_CATEGORIES[0]);
+                    setExpenseTag(defaultExpenseTag(EXPENSE_CATEGORIES[0]));
                   }}
                   className={`py-1.5 text-[11px] font-medium rounded-lg transition ${type === 'expense'
                       ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
@@ -416,7 +458,10 @@ export default function Home() {
                 <label className="block text-xs text-slate-400 mb-1">Category</label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value)}
+                  onChange={(e) => {
+                    setCategory(e.target.value);
+                    if (type === 'expense') setExpenseTag(defaultExpenseTag(e.target.value));
+                  }}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
                 >
                   {type === 'expense' &&
@@ -439,6 +484,27 @@ export default function Home() {
                     ))}
                 </select>
               </div>
+
+              {type === 'expense' && (
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1">Must / Flex</label>
+                  <div className="grid grid-cols-2 gap-1 bg-slate-950 p-1 rounded-xl">
+                    {(['must', 'flex'] as const).map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => setExpenseTag(tag)}
+                        className={`py-1.5 text-[11px] font-medium rounded-lg transition ${expenseTag === tag
+                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                            : 'text-slate-400'
+                          }`}
+                      >
+                        {tag === 'must' ? 'MUST (food, rent, tuition)' : 'FLEX (fun, shopping)'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs text-slate-400 mb-1">Payment Method</label>
@@ -561,6 +627,36 @@ export default function Home() {
               </p>
             </div>
 
+            <div className="bg-slate-950 border border-slate-800 rounded-xl p-3 mb-4 text-[11px] space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5 font-bold text-slate-300">
+                  <Bell className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Payment Alerts</span>
+                </div>
+                {notifPermission === 'default' && (
+                  <button
+                    onClick={handleEnableAlerts}
+                    className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-1 rounded-lg font-semibold"
+                  >
+                    Enable Browser Alerts
+                  </button>
+                )}
+                {notifPermission === 'granted' && <span className="text-[10px] text-emerald-400">Browser alerts on</span>}
+                {notifPermission === 'denied' && <span className="text-[10px] text-rose-400">Blocked in browser settings</span>}
+                {notifPermission === 'unsupported' && <span className="text-[10px] text-slate-500">Not supported here</span>}
+              </div>
+              {paymentAlerts.length === 0 ? (
+                <p className="text-slate-500">No payments in the alert window.</p>
+              ) : (
+                paymentAlerts.map((a) => (
+                  <div key={a.key} className="flex justify-between gap-2">
+                    <span className={a.daysRemaining <= 3 ? 'text-rose-300 font-semibold' : 'text-slate-300'}>{a.title}</span>
+                    <span className="text-slate-500 text-right">{a.body}</span>
+                  </div>
+                ))
+              )}
+            </div>
+
             <div className="space-y-3">
               {shieldAlerts.map((alert) => (
                 <div
@@ -668,6 +764,11 @@ export default function Home() {
             </div>
           </div>
         </section>
+      )}
+
+      {/* TAB 4: DASHBOARD */}
+      {activeTab === 'dashboard' && (
+        <Dashboard transactions={transactions} cards={userCards} subscriptions={subscriptions} />
       )}
 
       {/* Subscription Edit/Add Modal */}
@@ -834,6 +935,28 @@ export default function Home() {
                           <div className="w-full bg-slate-900/60 border border-slate-800 rounded-xl p-2 text-xs text-slate-400 font-medium cursor-not-allowed">
                             Day {estClosingDay} (Fixed 28 days prior)
                           </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] text-amber-300 mb-1 font-medium">
+                            Credit Limit (HKD):
+                          </label>
+                          <input
+                            type="number"
+                            min="0"
+                            placeholder="e.g. 10000"
+                            value={currentSelection.creditLimit ?? ''}
+                            onChange={(e) =>
+                              setCardPromoSelections({
+                                ...cardPromoSelections,
+                                [card.id!]: {
+                                  ...currentSelection,
+                                  creditLimit: parseFloat(e.target.value) || undefined,
+                                },
+                              })
+                            }
+                            className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs font-semibold text-slate-100 focus:outline-none focus:border-amber-500"
+                          />
                         </div>
 
                         <div>
