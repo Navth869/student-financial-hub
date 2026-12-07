@@ -336,5 +336,43 @@
                 "note": "2.4% +FUN Dollars on tuition, exam fees and local bookstores (cap about HK$200 per period per aggregators)"
             }
         }
+    },
+    {
+        "cardName": "sim Credit Card",
+        "isActive": true,
+        "minMonthlySpend": 1000,
+        "monthlyRebateCap": 200,
+        "selectedPromoCategory": "Online Shopping",
+        "promoRateMultiplier": 0.08,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.08,
+                "note": "8% on online retail, one net transaction of HK$500 or more; needs HK$1,000 non-online spend per month. Promotion 1 Oct-31 Dec 2026, HK$600 total cap"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.08,
+                "note": "8% on MTR (gate tap), KMB, LWB, Citybus, tram and Star Ferry; needs HK$1,000 non-online spend per month"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.03,
+                "note": "3% at Adidas, PUMA, Fila, matsukiyo and Tokyo Lifestyle physical stores; needs HK$1,000 non-online spend per month"
+            },
+            "Tuition": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            }
+        }
     }
 ]

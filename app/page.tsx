@@ -60,7 +60,7 @@ const TRANSFER_CATEGORIES = [
 ];
 
 // Bump when config/card_perks.json changes so existing users get the update.
-const PERKS_VERSION = '2026-12-07';
+const PERKS_VERSION = '2026-12-07b';
 
 export default function Home() {
   const transactions =
