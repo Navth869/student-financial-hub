@@ -59,6 +59,9 @@ const TRANSFER_CATEGORIES = [
   'FPS / Bank Transfer',
 ];
 
+// Bump when config/card_perks.json changes so existing users get the update.
+const PERKS_VERSION = '2026-12-07b';
+
 export default function Home() {
   const transactions =
     useLiveQuery(() => db.transactions.orderBy('date').reverse().toArray()) || [];
@@ -81,17 +84,41 @@ export default function Home() {
         }
       }
 
+      // One-time refresh when card_perks.json changes: update perks of existing
+      // cards (keeping the user's due day, closing day and credit limit) and
+      // deactivate cards that were removed from the list.
+      const needsRefresh = localStorage.getItem('perksVersion') !== PERKS_VERSION;
+
       for (const perk of defaultPerks) {
         const existing = await db.creditCards
           .where('cardName')
           .equals(perk.cardName)
           .first();
+        if (existing && needsRefresh && existing.id) {
+          await db.creditCards.update(existing.id, {
+            ...perk,
+            isActive: true,
+            dueDayOfMonth: existing.dueDayOfMonth,
+            statementClosingDay: existing.statementClosingDay,
+            creditLimit: existing.creditLimit,
+          });
+        }
         if (!existing) {
           await db.creditCards.add({
             ...perk,
             dueDayOfMonth: 20,
           } as CreditCardPerk);
         }
+      }
+
+      if (needsRefresh) {
+        const current = new Set<string>(defaultPerks.map((p) => p.cardName));
+        for (const card of await db.creditCards.toArray()) {
+          if (card.id && !current.has(card.cardName)) {
+            await db.creditCards.update(card.id, { isActive: false });
+          }
+        }
+        localStorage.setItem('perksVersion', PERKS_VERSION);
       }
 
       const subCount = await db.subscriptions.count();

@@ -2,43 +2,157 @@
     {
         "cardName": "Hang Seng MMPOWER",
         "isActive": true,
-        "minMonthlySpend": 5000,
+        "minMonthlySpend": 0,
         "monthlyRebateCap": 500,
         "selectedPromoCategory": "Online Shopping",
         "promoRateMultiplier": 0.05,
         "categories": {
             "Online Shopping": {
                 "rate": 0.05,
-                "note": "with extra 4.6% on Online Shopping"
+                "note": "Up to 5% on other online retail (8% at Amazon, Taobao, Uniqlo, GU, lululemon and online apparel). Full-time students are exempt from the HK$3,000 monthly spend. Paid in +FUN Dollars"
             },
             "Dining": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Transport": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Entertainment": {
-                "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "rate": 0.08,
+                "note": "Up to 8% on online entertainment (streaming, cinema and event ticketing, theme parks). Paid in +FUN Dollars"
             },
             "Supermarket": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Shopping": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Tuition": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             }
         }
     },
     {
-        "cardName": "EarnMORE / WeWa UnionPay",
+        "cardName": "HSBC Visa Gold Student",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 9999,
+        "selectedPromoCategory": "Dining",
+        "promoRateMultiplier": 0.024,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (assumed 0.4%; not stated on issuer page)"
+            },
+            "Dining": {
+                "rate": 0.024,
+                "note": "Up to 2.4% (6X) on the Reward of Your Choice category. Change the category in Card Settings"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "Base rate (assumed 0.4%; not stated on issuer page)"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "Base rate (assumed 0.4%; not stated on issuer page)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "Base rate (assumed 0.4%; not stated on issuer page)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (assumed 0.4%; not stated on issuer page)"
+            },
+            "Tuition": {
+                "rate": 0.024,
+                "note": "Up to 2.4% RewardCash on tuition, capped at about HK$200 per payment period"
+            }
+        }
+    },
+    {
+        "cardName": "BOC Chill Platinum",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 150,
+        "selectedPromoCategory": "Online Shopping",
+        "promoRateMultiplier": 0.04,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.04,
+                "note": "4% on online and overseas spending (rebate cap HK$150 per month, shared)"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Entertainment": {
+                "rate": 0.04,
+                "note": "4% online; 8% at Chill merchants (Netflix, Spotify, cinemas etc.) once HK$1,000 physical-store spend per month is met"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Tuition": {
+                "rate": 0.04,
+                "note": "Up to 4% on tuition paid via BOC channels, capped at HK$200 over 21 Jul-31 Dec 2026"
+            }
+        }
+    },
+    {
+        "cardName": "DBS Live Fresh Student",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 150,
+        "selectedPromoCategory": "Entertainment",
+        "promoRateMultiplier": 0.054,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Entertainment": {
+                "rate": 0.054,
+                "note": "5% Reward of Your Choice (Entertainment & Travel Expert) plus 0.4% base. Register in DBS Card+; claim with InstaRedeem within 45 days"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Tuition": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            }
+        }
+    },
+    {
+        "cardName": "PrimeCredit WeWa Visa",
         "isActive": true,
         "minMonthlySpend": 1500,
         "monthlyRebateCap": 200,
@@ -47,31 +161,67 @@
         "categories": {
             "Online Shopping": {
                 "rate": 0.04,
-                "note": "with extra 3.6% on Online Shopping"
+                "note": "3.6% extra on the selected Fun Category (Mobile Payment) plus 0.4% base. Needs HK$1,500 spend per month"
             },
             "Dining": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Transport": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Entertainment": {
-                "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "rate": 0.04,
+                "note": "Applies if Online Entertainment is selected as the Fun Category, instead of Mobile Payment"
             },
             "Supermarket": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Shopping": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Tuition": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
+            }
+        }
+    },
+    {
+        "cardName": "PrimeCredit EarnMORE UnionPay",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 9999,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
+            },
+            "Dining": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
+            },
+            "Transport": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
+            },
+            "Entertainment": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
+            },
+            "Supermarket": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
+            },
+            "Shopping": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
+            },
+            "Tuition": {
+                "rate": 0.02,
+                "note": "2% cash rebate (1% base + 1% extra, promotion to 30 Jun 2027; extra 1% capped at HK$1,500 per card). No minimum spend"
             }
         }
     },
@@ -79,75 +229,149 @@
         "cardName": "AEON WakuWaku",
         "isActive": true,
         "minMonthlySpend": 0,
-        "monthlyRebateCap": 300,
+        "monthlyRebateCap": 200,
         "selectedPromoCategory": "Online Shopping",
         "promoRateMultiplier": 0.06,
         "categories": {
             "Online Shopping": {
                 "rate": 0.06,
-                "note": "Guaranteed 6.0% Online Shopping Rebate"
+                "note": "6% online (0.4% base + 5.6% extra), paid in WAKU COIN. Extra capped at HK$200 per month; no minimum spend"
             },
             "Dining": {
-                "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "rate": 0.01,
+                "note": "1% on local dining (0.4% base + 0.6% extra)"
             },
             "Transport": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Entertainment": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Supermarket": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Shopping": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             },
             "Tuition": {
                 "rate": 0.004,
-                "note": "General Base Rate (0.4%)"
+                "note": "Base rate (0.4%)"
             }
         }
     },
     {
-        "cardName": "Standard Chartered Simply Cash",
+        "cardName": "Mox Credit",
         "isActive": true,
         "minMonthlySpend": 0,
         "monthlyRebateCap": 9999,
-        "selectedPromoCategory": "None",
-        "promoRateMultiplier": 0.015,
         "categories": {
+            "Online Shopping": {
+                "rate": 0.01,
+                "note": "1% unlimited cashback (2% with Mox+). No minimum spend or annual fee"
+            },
             "Dining": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
+                "rate": 0.01,
+                "note": "1% unlimited cashback (2% with Mox+). No minimum spend or annual fee"
             },
             "Transport": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
-            },
-            "Online Shopping": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
+                "rate": 0.01,
+                "note": "1% unlimited cashback (2% with Mox+). No minimum spend or annual fee"
             },
             "Entertainment": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
+                "rate": 0.01,
+                "note": "1% unlimited cashback (2% with Mox+). No minimum spend or annual fee"
             },
             "Supermarket": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
+                "rate": 0.03,
+                "note": "3% on supermarket and grocery spending"
             },
             "Shopping": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
+                "rate": 0.01,
+                "note": "1% unlimited cashback (2% with Mox+). No minimum spend or annual fee"
             },
             "Tuition": {
-                "rate": 0.015,
-                "note": "Guaranteed 1.5% Unlimited Cash Back"
+                "rate": 0.01,
+                "note": "1% unlimited cashback (2% with Mox+). No minimum spend or annual fee"
+            }
+        }
+    },
+    {
+        "cardName": "Hang Seng University Card",
+        "isActive": true,
+        "minMonthlySpend": 0,
+        "monthlyRebateCap": 200,
+        "selectedPromoCategory": "Tuition",
+        "promoRateMultiplier": 0.024,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Tuition": {
+                "rate": 0.024,
+                "note": "2.4% +FUN Dollars on tuition, exam fees and local bookstores (cap about HK$200 per period per aggregators)"
+            }
+        }
+    },
+    {
+        "cardName": "sim Credit Card",
+        "isActive": true,
+        "minMonthlySpend": 1000,
+        "monthlyRebateCap": 200,
+        "selectedPromoCategory": "Online Shopping",
+        "promoRateMultiplier": 0.08,
+        "categories": {
+            "Online Shopping": {
+                "rate": 0.08,
+                "note": "8% on online retail, one net transaction of HK$500 or more; needs HK$1,000 non-online spend per month. Promotion 1 Oct-31 Dec 2026, HK$600 total cap"
+            },
+            "Dining": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Transport": {
+                "rate": 0.08,
+                "note": "8% on MTR (gate tap), KMB, LWB, Citybus, tram and Star Ferry; needs HK$1,000 non-online spend per month"
+            },
+            "Entertainment": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Supermarket": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
+            },
+            "Shopping": {
+                "rate": 0.03,
+                "note": "3% at Adidas, PUMA, Fila, matsukiyo and Tokyo Lifestyle physical stores; needs HK$1,000 non-online spend per month"
+            },
+            "Tuition": {
+                "rate": 0.004,
+                "note": "Base rate (0.4%)"
             }
         }
     }
