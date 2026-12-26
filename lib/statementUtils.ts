@@ -1,4 +1,4 @@
-import { addMonths, subDays, startOfDay, endOfDay, isWithinInterval, parseISO } from 'date-fns';
+import { subDays, startOfDay, endOfDay, isWithinInterval, parseISO } from 'date-fns';
 import { Transaction } from './db';
 
 export interface StatementPeriod {
@@ -16,30 +16,25 @@ export function getStatementPeriod(
     dueDay: number = 20,
     gracePeriodDays: number = 28
 ): StatementPeriod {
-    const currentYear = targetDate.getFullYear();
-    const currentMonth = targetDate.getMonth();
+    const dueIn = (monthOffset: number) =>
+        dueDateInMonth(targetDate.getFullYear(), targetDate.getMonth() + monthOffset, dueDay);
 
-    let targetDueDate = new Date(currentYear, currentMonth, dueDay);
+    // The due day itself still belongs to the current statement
+    const offset = startOfDay(targetDate) > dueIn(0) ? 1 : 0;
+    const dueDate = dueIn(offset);
 
-    if (targetDate > targetDueDate) {
-        targetDueDate = addMonths(targetDueDate, 1);
-    }
-
-    // Est. Closing Day is fixed exactly 28 days before payment due date
-    const estimatedClosingDate = endOfDay(subDays(targetDueDate, gracePeriodDays));
-    const statementStart = startOfDay(subMonthsWithDays(estimatedClosingDate, 1));
-
+    // Est. Closing Day is fixed exactly 28 days before payment due date.
+    // It moves with the month length, so each statement starts the day after the previous one closed.
     return {
-        startDate: statementStart,
-        endDate: estimatedClosingDate,
-        dueDate: targetDueDate,
+        startDate: startOfDay(subDays(dueIn(offset - 1), gracePeriodDays - 1)),
+        endDate: endOfDay(subDays(dueDate, gracePeriodDays)),
+        dueDate,
     };
 }
 
-function subMonthsWithDays(date: Date, months: number): Date {
-    const d = new Date(date);
-    d.setMonth(d.getMonth() - months);
-    return d;
+/** Due date in a month, clamped to its length (due day 31 -> 28 Feb). */
+function dueDateInMonth(year: number, month: number, dueDay: number): Date {
+    return new Date(year, month, Math.min(dueDay, new Date(year, month + 1, 0).getDate()));
 }
 
 /**
