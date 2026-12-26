@@ -61,7 +61,7 @@ export function evaluateAlerts(
             alerts.push({
                 key: `card:${card.cardName}:${format(date, 'yyyy-MM-dd')}:${stage}`,
                 kind: 'card_due',
-                title: `${card.cardName} payment due in ${days} day${days === 1 ? '' : 's'}`,
+                title: `${card.cardName} payment due ${days === 0 ? 'today' : `in ${days} day${days === 1 ? '' : 's'}`}`,
                 body: `Pay by ${format(date, 'd MMM')} to avoid interest.`,
                 date,
                 daysRemaining: days,

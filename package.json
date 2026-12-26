@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsc lib/statementUtils.test.ts --outDir build/test --module commonjs --target es2022 --skipLibCheck --strict --esModuleInterop && node --test build/test/"
   },
   "dependencies": {
     "date-fns": "^4.4.0",

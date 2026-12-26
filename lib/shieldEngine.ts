@@ -68,15 +68,14 @@ export function calculateShieldAlerts(
 }
 
 /**
- * Number of monthly charges on `billingDay` (clamped to month length) in (start, end], up to `now`.
- * The start is exclusive because consecutive statement periods share their boundary day.
+ * Number of monthly charges on `billingDay` (clamped to month length) in [start, end], up to `now`.
  */
 function countChargesInPeriod(billingDay: number, start: Date, end: Date, now: Date): number {
     const last = end < now ? end : now;
     let count = 0;
     for (let y = start.getFullYear(), m = start.getMonth(); new Date(y, m, 1) <= last; m++) {
         const charge = new Date(y, m, Math.min(billingDay, new Date(y, m + 1, 0).getDate()));
-        if (charge > start && charge <= last) count++;
+        if (charge >= start && charge <= last) count++;
     }
     return count;
 }
